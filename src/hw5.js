@@ -333,10 +333,11 @@ function createBowlingPin(x, z) {
     new THREE.Vector2(0.18, 0.74),
     new THREE.Vector2(0.12, 0.82),
     new THREE.Vector2(0.11, 0.90),
-    new THREE.Vector2(0.13, 0.98),
-    new THREE.Vector2(0.18, 1.06),
-    new THREE.Vector2(0.20, 1.14),
-    new THREE.Vector2(0.14, 1.20),
+    new THREE.Vector2(0.14, 0.98),
+    new THREE.Vector2(0.19, 1.06),
+    new THREE.Vector2(0.19, 1.12),
+    new THREE.Vector2(0.13, 1.19),
+    new THREE.Vector2(0.07, 1.23),
     new THREE.Vector2(0, 1.25),
   ];
 
