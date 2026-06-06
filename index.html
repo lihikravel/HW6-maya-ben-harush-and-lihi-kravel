@@ -1,15 +1,234 @@
 <!DOCTYPE html>
 <html>
-	<head>
-		<meta charset="utf-8">
-		<title>HW5 - Bowling Alley</title>
-		<style>
-			body { margin: 0; }
-		</style>
-		<script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'></script>
-	</head>
-	<body>
-		<script src="src/hw5.js" type="module"></script>
+  <head>
+    <meta charset="utf-8">
+    <title>HW5 - Bowling Alley</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+      }
 
-	</body>
+      #ui-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #ui-overlay > * {
+        pointer-events: auto;
+      }
+
+      #scorecard-panel {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(20, 30, 50, 0.92);
+        color: #eee;
+        border: 2px solid #3498db;
+        border-radius: 8px;
+        padding: 12px 16px;
+        min-width: 420px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      #scorecard-panel h2 {
+        margin: 0 0 10px 0;
+        font-size: 16px;
+        color: #3498db;
+        text-align: center;
+      }
+
+      .scorecard-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .scorecard-table th,
+      .scorecard-table td {
+        border: 1px solid #555;
+        padding: 6px 4px;
+        text-align: center;
+        min-width: 32px;
+      }
+
+      .scorecard-table th {
+        background: #2c3e50;
+        color: #bdc3c7;
+      }
+
+      .scorecard-table .frame-num {
+        background: #34495e;
+        font-weight: bold;
+        color: #ecf0f1;
+      }
+
+      .scorecard-table .total-row td {
+        background: #1a252f;
+        font-weight: bold;
+        color: #f1c40f;
+      }
+
+      #controls-panel {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        background: rgba(20, 30, 50, 0.92);
+        color: #eee;
+        border: 2px solid #27ae60;
+        border-radius: 8px;
+        padding: 12px 16px;
+        max-width: 280px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      #controls-panel h3 {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        color: #27ae60;
+      }
+
+      #controls-panel ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      #controls-panel .hw06-note {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #95a5a6;
+        font-style: italic;
+      }
+
+      .key-hint {
+        display: inline-block;
+        background: #34495e;
+        border: 1px solid #7f8c8d;
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-family: monospace;
+        font-weight: bold;
+        color: #f39c12;
+      }
+
+      #orbit-status {
+        font-weight: bold;
+        color: #2ecc71;
+      }
+
+      #camera-panel {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        background: rgba(20, 30, 50, 0.92);
+        color: #eee;
+        border: 2px solid #9b59b6;
+        border-radius: 8px;
+        padding: 12px 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      #camera-panel h3 {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        color: #9b59b6;
+      }
+
+      .camera-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .camera-btn {
+        background: #34495e;
+        color: #ecf0f1;
+        border: 1px solid #7f8c8d;
+        border-radius: 5px;
+        padding: 7px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+      }
+
+      .camera-btn:hover {
+        background: #4a6278;
+        border-color: #9b59b6;
+      }
+
+      .camera-btn.active {
+        background: #5b3a7a;
+        border-color: #bb8fce;
+        font-weight: bold;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <div id="ui-overlay">
+      <div id="scorecard-panel">
+        <h2>Bowling Scorecard</h2>
+        <table class="scorecard-table">
+          <thead>
+            <tr>
+              <th>Frame</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+              <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="frame-num">Roll 1</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td rowspan="3" id="score-total">0</td>
+            </tr>
+            <tr>
+              <td class="frame-num">Roll 2</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            </tr>
+            <tr class="total-row">
+              <td class="frame-num">Frame Σ</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="controls-panel">
+        <h3>Controls (HW05)</h3>
+        <ul>
+          <li><span class="key-hint">O</span> — Toggle orbit camera (<span id="orbit-status">ON</span>)</li>
+          <li>Mouse drag — Rotate view (when orbit ON)</li>
+          <li>Scroll — Zoom in/out</li>
+        </ul>
+        <p class="hw06-note">Aiming, power meter, ball release, and scoring will be added in HW06.</p>
+      </div>
+
+      <div id="camera-panel">
+        <h3>Camera Views</h3>
+        <div class="camera-buttons">
+          <button class="camera-btn active" data-camera="bowler">Bowler</button>
+          <button class="camera-btn" data-camera="overhead">Overhead</button>
+          <button class="camera-btn" data-camera="pins">Pin End</button>
+          <button class="camera-btn" data-camera="side">Side</button>
+          <button class="camera-btn" data-camera="ball">Ball Close-up</button>
+          <button class="camera-btn" data-camera="wide">Wide Lane</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="src/hw5.js" type="module"></script>
+  </body>
 </html>
