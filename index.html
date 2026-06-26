@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>HW5 - Bowling Alley</title>
+    <title>HW6 - Bowling Game</title>
     <style>
       body {
         margin: 0;
@@ -33,7 +33,7 @@
         border: 2px solid #3498db;
         border-radius: 8px;
         padding: 12px 16px;
-        min-width: 420px;
+        min-width: 480px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       }
 
@@ -47,15 +47,15 @@
       .scorecard-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 12px;
+        font-size: 11px;
       }
 
       .scorecard-table th,
       .scorecard-table td {
         border: 1px solid #555;
-        padding: 6px 4px;
+        padding: 5px 3px;
         text-align: center;
-        min-width: 32px;
+        min-width: 28px;
       }
 
       .scorecard-table th {
@@ -84,7 +84,7 @@
         border: 2px solid #27ae60;
         border-radius: 8px;
         padding: 12px 16px;
-        max-width: 280px;
+        max-width: 300px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       }
 
@@ -101,13 +101,6 @@
         line-height: 1.6;
       }
 
-      #controls-panel .hw06-note {
-        margin-top: 10px;
-        font-size: 11px;
-        color: #95a5a6;
-        font-style: italic;
-      }
-
       .key-hint {
         display: inline-block;
         background: #34495e;
@@ -122,6 +115,56 @@
       #orbit-status {
         font-weight: bold;
         color: #2ecc71;
+      }
+
+      #game-status {
+        margin-top: 10px;
+        padding: 8px;
+        background: rgba(52, 73, 94, 0.6);
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: bold;
+        color: #f1c40f;
+        text-align: center;
+      }
+
+      #power-panel {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #3d566e;
+      }
+
+      #power-panel h4 {
+        margin: 0 0 6px 0;
+        font-size: 12px;
+        color: #e67e22;
+      }
+
+      #power-bar {
+        width: 100%;
+        height: 22px;
+        background: #2c3e50;
+        border: 1px solid #7f8c8d;
+        border-radius: 4px;
+        overflow: hidden;
+        opacity: 0.35;
+        transition: opacity 0.2s;
+      }
+
+      #power-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #27ae60, #f1c40f, #e74c3c);
+        transition: width 0.05s linear;
+      }
+
+      #power-label {
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: bold;
+        color: #ecf0f1;
+        font-family: monospace;
+        text-align: center;
       }
 
       #camera-panel {
@@ -188,32 +231,72 @@
           <tbody>
             <tr>
               <td class="frame-num">Roll 1</td>
-              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
-              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td data-frame="0" data-roll="0">—</td>
+              <td data-frame="1" data-roll="0">—</td>
+              <td data-frame="2" data-roll="0">—</td>
+              <td data-frame="3" data-roll="0">—</td>
+              <td data-frame="4" data-roll="0">—</td>
+              <td data-frame="5" data-roll="0">—</td>
+              <td data-frame="6" data-roll="0">—</td>
+              <td data-frame="7" data-roll="0">—</td>
+              <td data-frame="8" data-roll="0">—</td>
+              <td data-frame="9" data-roll="0">—</td>
               <td rowspan="3" id="score-total">0</td>
             </tr>
             <tr>
               <td class="frame-num">Roll 2</td>
-              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
-              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td data-frame="0" data-roll="1">—</td>
+              <td data-frame="1" data-roll="1">—</td>
+              <td data-frame="2" data-roll="1">—</td>
+              <td data-frame="3" data-roll="1">—</td>
+              <td data-frame="4" data-roll="1">—</td>
+              <td data-frame="5" data-roll="1">—</td>
+              <td data-frame="6" data-roll="1">—</td>
+              <td data-frame="7" data-roll="1">—</td>
+              <td data-frame="8" data-roll="1">—</td>
+              <td data-frame="9" data-roll="1">—</td>
             </tr>
             <tr class="total-row">
               <td class="frame-num">Frame Σ</td>
-              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
-              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td class="frame-sum" data-frame="0">—</td>
+              <td class="frame-sum" data-frame="1">—</td>
+              <td class="frame-sum" data-frame="2">—</td>
+              <td class="frame-sum" data-frame="3">—</td>
+              <td class="frame-sum" data-frame="4">—</td>
+              <td class="frame-sum" data-frame="5">—</td>
+              <td class="frame-sum" data-frame="6">—</td>
+              <td class="frame-sum" data-frame="7">—</td>
+              <td class="frame-sum" data-frame="8">—</td>
+              <td class="frame-sum" data-frame="9">—</td>
+            </tr>
+            <tr>
+              <td class="frame-num">Roll 3</td>
+              <td></td><td></td><td></td><td></td><td></td>
+              <td></td><td></td><td></td><td></td>
+              <td data-frame="9" data-roll="2">—</td>
+              <td></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div id="controls-panel">
-        <h3>Controls (HW05)</h3>
+        <h3>Controls (HW06)</h3>
         <ul>
+          <li><span class="key-hint">←</span> <span class="key-hint">→</span> — Aim / move ball</li>
+          <li><span class="key-hint">↑</span> <span class="key-hint">↓</span> — Adjust hook / spin</li>
+          <li><span class="key-hint">Space</span> — Start power meter, press again to release</li>
+          <li><span class="key-hint">R</span> — Reset pins / new game</li>
           <li><span class="key-hint">O</span> — Toggle orbit camera (<span id="orbit-status">ON</span>)</li>
-          <li>Mouse drag — Rotate view (when orbit ON)</li>
-          <li>Scroll — Zoom in/out</li>
         </ul>
-        <p class="hw06-note">Aiming, power meter, ball release, and scoring will be added in HW06.</p>
+        <div id="power-panel">
+          <h4>Power Meter</h4>
+          <div id="power-bar">
+            <div id="power-fill"></div>
+          </div>
+          <div id="power-label">—</div>
+        </div>
+        <div id="game-status">Frame 1 — Aim the ball</div>
       </div>
 
       <div id="camera-panel">
@@ -223,12 +306,12 @@
           <button class="camera-btn" data-camera="overhead">Overhead</button>
           <button class="camera-btn" data-camera="pins">Pin End</button>
           <button class="camera-btn" data-camera="side">Side</button>
-          <button class="camera-btn" data-camera="ball">Ball Close-up</button>
+          <button class="camera-btn" data-camera="ball">Aim View</button>
           <button class="camera-btn" data-camera="wide">Wide Lane</button>
         </div>
       </div>
     </div>
 
-    <script src="src/hw5.js" type="module"></script>
+    <script src="src/hw6.js" type="module"></script>
   </body>
 </html>
