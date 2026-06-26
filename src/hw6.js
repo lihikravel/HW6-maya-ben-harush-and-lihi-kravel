@@ -1150,6 +1150,9 @@ function advanceGameAfterRoll(pinsKnocked) {
     gameState.phase = 'gameover';
   } else {
     gameState.phase = 'aiming';
+    gameState.aimX = 0;
+    gameState.aimAngle = 0;
+    gameState.spin = 0;
     resetBallToApproach();
     if (activeCameraPreset === 'ball' || activeCameraPreset === 'bowler') {
       setCameraPreset(activeCameraPreset);
